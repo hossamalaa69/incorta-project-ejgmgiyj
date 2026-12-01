@@ -1,0 +1,245 @@
+/*
+ * Theme overrides — "Noir Espresso Light" for Noir Cafe.
+ * Token roles: node_modules/@incorta/ui/dist/styles/tokens.css
+ *
+ * Spec colours are used as-is for fills, lines and borders. Where a spec colour
+ * is used as TEXT and falls under 4.5:1 contrast, a darker "-text" sibling of
+ * the same hue is used instead (gold, labels, positive, negative).
+ */
+@import "@fontsource-variable/inter";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/noto-kufi-arabic/arabic-600.css";
+
+:root {
+  --font-sans:
+    "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --radius: 1rem;
+
+  --background: #faf6ef;
+  --foreground: #2b211b;
+  --card: #ffffff;
+  --card-foreground: #2b211b;
+  --popover: #ffffff;
+  --popover-foreground: #2b211b;
+  --primary: #b08a4f;
+  --primary-foreground: #2b211b;
+  --secondary: #f5eee3;
+  --secondary-foreground: #6e6157;
+  --muted: #f5eee3;
+  --muted-foreground: #9a8c7e;
+  --accent: #f5eee3;
+  --accent-foreground: #2b211b;
+  --highlight: #faf6ef;
+  --highlight-foreground: #2b211b;
+  --destructive: #b23f2c;
+  --destructive-foreground: #ffffff;
+  --destructive-border: #f2c9bf;
+  --success: #e4f4ec;
+  --success-foreground: #1f7a57;
+  --success-border: #a9d9c3;
+  --warning: #fcf0e3;
+  --warning-foreground: #9a5a1e;
+  --warning-border: #e0965a;
+  --border: #eae1d3;
+  --input: #eae1d3;
+  --separator: #f1eadf;
+  --ring: #b08a4f;
+  --hyperlink: #86683a;
+
+  /* Surfaces */
+  --header: #fffdf9;
+  --track: #f5eee3;
+  --grid: #f1eadf;
+  --card-shadow: 0 10px 30px rgba(43, 33, 27, 0.07);
+
+  /* Text roles */
+  --label: #7a6c5f; /* spec #9A8C7E darkened to pass 4.5:1 as text */
+  --icon: #9a8c7e;
+  --gold-text: #86683a;
+  --good-text: #1f7a57;
+  --bad-text: #b23f2c;
+
+  /* Chart palette */
+  --gold: #b08a4f;
+  --copper: #a9652f;
+  --chart-sales: #b08a4f;
+  --chart-sales-2: #a9652f;
+  --chart-good: #2f9e73;
+  --chart-bad: #d2553f;
+  --chart-context: #a89b8c;
+  --year-2026: #b08a4f;
+  --year-2025: #a89b8c;
+  --year-2024: #dcd2c4;
+  --region-central: #b08a4f;
+  --region-western: #6f8fb5;
+  --region-eastern: #6fa58a;
+  --region-southern: #c97b57;
+  --region-northern: #9584bc;
+  --seg-champions: #2f9e73;
+  --seg-loyal: #7dbf9e;
+  --seg-new: #b08a4f;
+  --seg-regular: #a89b8c;
+  --seg-at-risk: #e0965a;
+  --seg-lost: #d2553f;
+}
+
+/* Arabic: IBM Plex Sans Arabic for text (Inter still covers Latin brand names
+   and digits, keeping tabular figures), Noto Kufi Arabic for the title. */
+html[lang="ar"] {
+  --font-sans:
+    "Inter Variable", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", serif;
+}
+html[lang="ar"] body {
+  line-height: 1.7;
+}
+/* Letter-spacing breaks Arabic joining. */
+html[lang="ar"] .uppercase,
+html[lang="ar"] [data-slot="table-head"] {
+  letter-spacing: 0 !important;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --color-header: var(--header);
+  --color-track: var(--track);
+  --color-label: var(--label);
+  --color-icon: var(--icon);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-good-text: var(--good-text);
+  --color-bad-text: var(--bad-text);
+  --color-chart-sales: var(--chart-sales);
+  --color-chart-good: var(--chart-good);
+  --color-chart-bad: var(--chart-bad);
+  --color-chart-context: var(--chart-context);
+  --shadow-card: var(--card-shadow);
+}
+
+@layer base {
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------------------------------------------------------------- Cards --- */
+[data-slot="card"] {
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  --tw-ring-color: var(--border);
+  transition: box-shadow 200ms ease;
+}
+[data-slot="card"]:not([data-size="sm"]) {
+  --card-spacing: 24px;
+}
+
+/* --------------------------------------------------------------- Charts --- */
+.recharts-wrapper,
+.recharts-surface {
+  background: transparent;
+}
+.recharts-cartesian-grid-vertical {
+  display: none;
+}
+.recharts-cartesian-grid-horizontal line {
+  stroke: var(--grid);
+  stroke-dasharray: 0;
+}
+.recharts-cartesian-axis-tick-value {
+  fill: var(--label);
+  font-size: 11px;
+}
+.recharts-cartesian-axis-line {
+  stroke: var(--border);
+}
+.recharts-tooltip-cursor {
+  fill: rgba(176, 138, 79, 0.08);
+  stroke: var(--border);
+}
+.recharts-bar-rectangle path,
+.recharts-sector,
+.recharts-dot {
+  transition:
+    opacity 200ms ease,
+    fill 200ms ease;
+}
+/* Tooltip: white card, gold title, soft shadow */
+.recharts-tooltip-wrapper > div {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(43, 33, 27, 0.1);
+  padding: 8px 12px;
+}
+.recharts-tooltip-wrapper > div > .font-medium:first-child {
+  color: var(--gold-text);
+  font-weight: 600;
+}
+
+/* Time runs left-to-right in charts in both languages (standard in Arabic
+   business reports); horizontal bars mirror per chart. Chart text keeps an RTL
+   base so "100 ألف" reads correctly; Recharts positions labels with LTR
+   anchors, so start/end are swapped to keep every label where it was placed. */
+[dir="rtl"] .recharts-surface {
+  direction: rtl;
+}
+[dir="rtl"] .recharts-surface text[text-anchor="start"] {
+  text-anchor: end;
+}
+[dir="rtl"] .recharts-surface text[text-anchor="end"] {
+  text-anchor: start;
+}
+[dir="rtl"] .recharts-tooltip-wrapper {
+  direction: rtl;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------- Tables --- */
+[data-slot="table-head"] {
+  height: 2.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+[data-slot="table-row"] {
+  border-color: var(--separator);
+  transition: background-color 200ms ease;
+}
+[data-slot="table-body"] [data-slot="table-row"]:hover {
+  background: var(--background);
+}
+[data-slot="table-head"],
+[data-slot="table-cell"] {
+  border-left: 0;
+  border-right: 0;
+}
+
+/* ------------------------------------------------------------ Motion --- */
+[data-slot="tabs-content"],
+.noir-fade {
+  animation: noir-fade 200ms ease;
+}
+@keyframes noir-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="tabs-content"],
+  .noir-fade {
+    animation: none;
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  },
+  "dialect": "postgresql",
+  "enums": {},
+  "policies": {},
+  "roles": {},
+  "schemas": {},
+  "sequences": {},
+  "tables": {
+    "public.branch_targets": {
+      "checkConstraints": {},
+      "columns": {
+        "branch": {
+          "name": "branch",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "text"
+        },
+        "target_sar": {
+          "name": "target_sar",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "double precision"
+        },
+        "updated_at": {
+          "default": "now()",
+          "name": "updated_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp with time zone"
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "text"
+        },
+        "year": {
+          "name": "year",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "integer"
+        }
+      },
+      "compositePrimaryKeys": {
+        "branch_targets_branch_year_pk": {
+          "columns": [
+            "branch",
+            "year"
+          ],
+          "name": "branch_targets_branch_year_pk"
+        }
+      },
+      "foreignKeys": {},
+      "indexes": {},
+      "isRLSEnabled": false,
+      "name": "branch_targets",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public.user_preferences": {
+      "checkConstraints": {},
+      "columns": {
+        "language": {
+          "default": "'en'",
+          "name": "language",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "text"
+        },
+        "updated_at": {
+          "default": "now()",
+          "name": "updated_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp with time zone"
+        },
+        "user_sub": {
+          "name": "user_sub",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "text"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {},
+      "indexes": {},
+      "isRLSEnabled": false,
+      "name": "user_preferences",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    }
+  },
+  "version": "7",
+  "views": {},
+  "id": "80545f31a1037eba13a6896a961f30e1a409db5780283daf7c9c2d4afb989ca4",
+  "prevId": "7c8380d5ac7874c823a2e41698b4809b7eb10bcd0c2c2ffafb8052ae8a36a307",
+  "schemaHash": "bcf095aa9499de4ac6024c78835bf1a7e70c39c6965d629d5722addf6883ac01"
+}
